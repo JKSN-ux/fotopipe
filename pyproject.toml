@@ -1,0 +1,26 @@
+[project]
+name = "fotopipe"
+version = "0.1.0"
+description = "Measure-normalise-grade pipeline for folders of photos"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pillow>=10.0",
+    "rawpy>=0.19",
+    # Stage 3 (sky and subject masks) is macOS only and skipped elsewhere.
+    "pyobjc-framework-Vision>=10.0; sys_platform == 'darwin'",
+    "pyobjc-framework-Quartz>=10.0; sys_platform == 'darwin'",
+]
+
+[project.scripts]
+fotopipe = "fotopipe:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["fotopipe.py", "local_stage.py"]
